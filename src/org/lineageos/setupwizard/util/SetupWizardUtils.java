@@ -46,8 +46,6 @@ import android.telephony.SubscriptionManager;
 import android.telephony.TelephonyManager;
 import android.util.Log;
 
-import lineageos.hardware.LineageHardwareManager;
-import lineageos.providers.LineageSettings;
 
 import org.lineageos.setupwizard.BaseSetupWizardActivity;
 import org.lineageos.setupwizard.SetupWizardApp;
@@ -268,14 +266,7 @@ public class SetupWizardUtils {
     }
 
     private static void handleEnableMetrics(Context context) {
-        Bundle privacyData = SetupWizardApp.getSettingsBundle();
-        if (privacyData != null
-                && privacyData.containsKey(KEY_SEND_METRICS)) {
-            LineageSettings.Secure.putInt(context.getContentResolver(),
-                    LineageSettings.Secure.STATS_COLLECTION,
-                    privacyData.getBoolean(KEY_SEND_METRICS)
-                            ? 1 : 0);
-        }
+        // FundamentalOS: no statistics collection (the Lineage STATS_COLLECTION setting is gone).
     }
 
     private static void handleNavKeys(Context context) {
@@ -310,17 +301,8 @@ public class SetupWizardUtils {
     }
 
     private static void writeDisableNavkeysOption(Context context, boolean enabled) {
-        final boolean virtualKeysEnabled = LineageSettings.System.getIntForUser(
-                context.getContentResolver(), LineageSettings.System.FORCE_SHOW_NAVBAR, 0,
-                UserHandle.USER_CURRENT) != 0;
-        if (enabled != virtualKeysEnabled) {
-            LineageSettings.System.putIntForUser(context.getContentResolver(),
-                    LineageSettings.System.FORCE_SHOW_NAVBAR, enabled ? 1 : 0,
-                    UserHandle.USER_CURRENT);
-
-            final LineageHardwareManager hardware = LineageHardwareManager.getInstance(context);
-            hardware.set(LineageHardwareManager.FEATURE_KEY_DISABLE, enabled);
-        }
+        // FundamentalOS: FORCE_SHOW_NAVBAR and the key disabler need the Lineage framework
+        // patches and hardware service; neither exists here (and Pixels have no hardware keys).
     }
 
     public static long getBuildDateTimestamp() {
