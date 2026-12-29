@@ -1,6 +1,7 @@
 /*
  * SPDX-FileCopyrightText: 2016 The CyanogenMod Project
  * SPDX-FileCopyrightText: The LineageOS Project
+ * SPDX-FileCopyrightText: FundamentalOS
  * SPDX-License-Identifier: Apache-2.0
  */
 
@@ -265,7 +266,9 @@ public abstract class BaseSetupWizardActivity extends AppCompatActivity implemen
         return intent
                 .putExtra(WizardManagerHelper.EXTRA_IS_FIRST_RUN, isFirstRun())
                 .putExtra(WizardManagerHelper.EXTRA_IS_SETUP_FLOW, true)
-                .putExtra(WizardManagerHelper.EXTRA_THEME, ThemeHelper.THEME_GLIF_V4);
+                .putExtra(WizardManagerHelper.EXTRA_THEME, ThemeHelper.THEME_GLIF_EXPRESSIVE)
+                // Without this one Settings' skip dialog has no button colours.
+                .putExtra("use_expressive_style", true);
     }
 
     @Override
